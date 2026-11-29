@@ -1,0 +1,12 @@
+[workspace]
+members = ["core", "app"]
+resolver = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# Processamento de imagem fica lento demais sem otimização.
+[profile.dev.package."*"]
+opt-level = 3
